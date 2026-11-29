@@ -1,43 +1,46 @@
 #include "Matrix.h"
 #include <cstdlib>
 #include <ctime>
-#include <cstring>
+#include <algorithm>
 
 using namespace std;
 
 matrix::matrix(void)
-    : n(0), pojemnosc(0), dane(nullptr){}
+    : dane(nullptr), n(0), pojemnosc(0) {
+}
 
 matrix::matrix(int n)
-    : n(0), pojemnosc(0), dane(nullptr)
+    : dane(nullptr), n(0), pojemnosc(0)
 {
     alokuj(n);
     // Wypelnienie zerami
     if (pojemnosc > 0) {
-        memset(dane.get(), 0, pojemnosc * sizeof(int));
+        fill(dane.get(), dane.get() + pojemnosc, 0);
     }
 }
 
 matrix::matrix(int n, int* t)
-    : n(0), pojemnosc(0), dane(nullptr)
+    : dane(nullptr), n(0), pojemnosc(0)
 {
     alokuj(n);
     if (pojemnosc > 0 && t != nullptr) {
-        memcpy(dane.get(), t, pojemnosc * sizeof(int));
+        copy_n(t, pojemnosc, dane.get());
     }
 }
 
 matrix::matrix(matrix& m)
-    : n(0), pojemnosc(0), dane(nullptr)
+    : dane(nullptr), n(0), pojemnosc(0)
 {
-    alokuj(m.n);
-    if (pojemnosc > 0 && m.dane != nullptr) {
-        memcpy(dane.get(), m.dane.get(), pojemnosc * sizeof(int));
+    if (m.n > 0) {
+        alokuj(m.n);
+        if (pojemnosc > 0 && m.dane != nullptr) {
+            copy_n(m.dane.get(), pojemnosc, dane.get());
+        }
     }
 }
 
 matrix::matrix(matrix&& m) noexcept
-    : n(m.n), pojemnosc(m.pojemnosc), dane(move(m.dane))
+    : dane(move(m.dane)), n(m.n), pojemnosc(m.pojemnosc)
 {
     m.n = 0;
     m.pojemnosc = 0;
