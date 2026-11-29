@@ -50,3 +50,61 @@ matrix::~matrix(void)
 {
     // unique_ptr automatycznie zwalnia pamiec
 }
+
+matrix& matrix::alokuj(int n)
+{
+    if (n <= 0) {
+        dane.reset();
+        this->n = 0;
+        pojemnosc = 0;
+        return *this;
+    }
+
+    int rozmiar = n * n;
+
+    if (rozmiar > pojemnosc) {
+        dane = make_unique<int[]>(rozmiar);
+        pojemnosc = rozmiar;
+    }
+
+    this->n = n;
+    return *this;
+}
+
+matrix& matrix::operator=(const matrix& m)
+{
+    if (this == &m) {
+        return *this;
+    }
+
+    if (m.n > 0) {
+        alokuj(m.n);
+        if (pojemnosc > 0 && m.dane != nullptr) {
+            copy_n(m.dane.get(), pojemnosc, dane.get());
+        }
+    }
+    else {
+        dane.reset();
+        n = 0;
+        pojemnosc = 0;
+    }
+
+    return *this;
+}
+
+matrix& matrix::operator=(matrix&& m) noexcept
+{
+    if (this == &m) {
+        return *this;
+    }
+
+    dane = move(m.dane);
+    n = m.n;
+    pojemnosc = m.pojemnosc;
+
+    m.dane.reset();
+    m.n = 0;
+    m.pojemnosc = 0;
+
+    return *this;
+}
