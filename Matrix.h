@@ -66,4 +66,56 @@ public:
      */
     matrix& operator=(matrix&& m) noexcept;
 
+    /**
+     * @brief Destruktor klasy matrix.
+     */
+    ~matrix(void);
+
+    /**
+     * @brief Alokuje lub dostosowuje pamiec dla macierzy n x n.
+     *
+     * Jesli macierz nie ma pamieci lub zaalokowany bufor jest mniejszy niz n * n,
+     * pamiec jest zwalniana i alokowana ponownie. Jesli bufor jest wiekszy lub rowny,
+     * alokacja pozostaje bez zmian.
+     *
+     * @param n Docelowy wymiar macierzy.
+     * @return Referencja do biezacego obiektu.
+     */
+    matrix& alokuj(int n);
+
+    /**
+     * @brief Wstawia wartosc w podany wiersz i kolumne.
+     * @param x Indeks wiersza (0..n-1).
+     * @param y Indeks kolumny (0..n-1).
+     * @param wartosc Wartosc do wpisania.
+     * @return Referencja do biezacego obiektu.
+     */
+    matrix& wstaw(int x, int y, int wartosc);
+
+    /**
+     * @brief Zwraca wartosc elementu na pozycji (x, y).
+     * @param x Indeks wiersza (0..n-1).
+     * @param y Indeks kolumny (0..n-1).
+     * @return Wartosc komorki macierzy.
+     */
+    int pokaz(int x, int y);
+
+    /**
+     * @brief Transponuje macierz (zamienia wiersze z kolumnami).
+     * @return Referencja do biezacego obiektu.
+     */
+    matrix& dowroc(void);
+
+    /**
+     * @brief Wypelnia cala macierz losowymi cyframi z przedzialu 0..9.
+     * @return Referencja do biezacego obiektu.
+     */
+    matrix& losuj(void);
+
+    /**
+     * @brief Wstawia x losowych cyfr (0..9) w losowe miejsca macierzy.
+     * @param x Liczba losowanych cyfr.
+     * @return Referencja do biezacego obiektu.
+     */
+    matrix& losuj(int x);
 };
