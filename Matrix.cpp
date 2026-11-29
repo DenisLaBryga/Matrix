@@ -51,60 +51,44 @@ matrix::~matrix(void)
     // unique_ptr automatycznie zwalnia pamiec
 }
 
-matrix& matrix::alokuj(int n)
-{
+matrix& matrix::alokuj(int n) {
     if (n <= 0) {
+        throw invalid_argument("Wymiar macierzy musi byc liczba dodatnia.");
+    }
+    int wymagane = n * n;
+    if (!dane || pojemnosc < wymagane) {
         dane.reset();
-        this->n = 0;
-        pojemnosc = 0;
-        return *this;
+        dane = make_unique<int[]>(wymagane);
+        pojemnosc = wymagane;
     }
-
-    int rozmiar = n * n;
-
-    if (rozmiar > pojemnosc) {
-        dane = make_unique<int[]>(rozmiar);
-        pojemnosc = rozmiar;
+    else {
+        fill_n(dane.get(), wymagane, 0);
     }
-
     this->n = n;
     return *this;
 }
 
-matrix& matrix::operator=(const matrix& m)
-{
+matrix& matrix::operator=(const matrix& m) {
     if (this == &m) {
         return *this;
     }
-
-    if (m.n > 0) {
+    if (m.n > 0 && m.dane) {
         alokuj(m.n);
-        if (pojemnosc > 0 && m.dane != nullptr) {
-            copy_n(m.dane.get(), pojemnosc, dane.get());
-        }
+        copy_n(m.dane.get(), n * n, dane.get());
     }
     else {
-        dane.reset();
         n = 0;
-        pojemnosc = 0;
     }
-
     return *this;
 }
 
-matrix& matrix::operator=(matrix&& m) noexcept
-{
-    if (this == &m) {
-        return *this;
+matrix& matrix::operator=(matrix&& m) noexcept {
+    if (this != &m) {
+        dane = move(m.dane);
+        n = m.n;
+        pojemnosc = m.pojemnosc;
+        m.n = 0;
+        m.pojemnosc = 0;
     }
-
-    dane = move(m.dane);
-    n = m.n;
-    pojemnosc = m.pojemnosc;
-
-    m.dane.reset();
-    m.n = 0;
-    m.pojemnosc = 0;
-
     return *this;
 }
