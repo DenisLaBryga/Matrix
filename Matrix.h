@@ -118,4 +118,27 @@ public:
      * @return Referencja do biezacego obiektu.
      */
     matrix& losuj(int x);
+
+    /**
+     * @brief Wpisuje dane z tablicy na glowna przekatna, pozostale elementy zeruje.
+     * @param t Wskaznik na tablice o rozmiarze co najmniej n.
+     * @return Referencja do biezacego obiektu.
+     */
+    matrix& diagonalna(int* t);
+
+    /**
+     * @brief Wpisuje dane z tablicy na przekatna przesunieta o k, pozostale elementy zeruje.
+     * @param k Przesuniecie: 0 - glowna przekatna, k > 0 - w gore, k < 0 - w dol.
+     * @param t Wskaznik na tablice z danymi o rozmiarze co najmniej n - |k|.
+     * @return Referencja do biezacego obiektu.
+     */
+    matrix& diagonalna_k(int k, int* t);
+
+    /**
+     * @brief Przepisuje dane z tablicy do wskazanej kolumny.
+     * @param x Indeks kolumny (0..n-1).
+     * @param t Wskaznik na tablice o rozmiarze co najmniej n.
+     * @return Referencja do biezacego obiektu.
+     */
+    matrix& kolumna(int x, int* t);
 };
