@@ -39,4 +39,31 @@ public:
      */
     matrix(int n, int* t);
 
-}
+
+    /**
+     * @brief Konstruktor kopiujacy.
+     * @param m Macierz zrodlowa do skopiowania.
+     */
+    matrix(matrix& m);
+
+    /**
+     * @brief Konstruktor przenoszacy (wymagany do bezpiecznego zwracania obiektow przez wartosc).
+     * @param m Tymczasowa macierz zrodlowa.
+     */
+    matrix(matrix&& m) noexcept;
+
+    /**
+     * @brief Operator przypisania kopiujacego.
+     * @param m Macierz zrodlowa.
+     * @return Referencja do biezacego obiektu.
+     */
+    matrix& operator=(const matrix& m);
+
+    /**
+     * @brief Operator przypisania przenoszacego.
+     * @param m Tymczasowa macierz zrodlowa.
+     * @return Referencja do biezacego obiektu.
+     */
+    matrix& operator=(matrix&& m) noexcept;
+
+};
