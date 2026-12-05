@@ -228,3 +228,63 @@ matrix& matrix::wiersz(int y, int* t)
 
     return *this;
 }
+
+matrix& matrix::przekatna(void)
+{
+    if (dane == nullptr || n <= 0) {
+        return *this;
+    }
+
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j < n; ++j) {
+            dane[i * n + j] = (i == j) ? 1 : 0;
+        }
+    }
+
+    return *this;
+}
+
+matrix& matrix::pod_przekatna(void)
+{
+    if (dane == nullptr || n <= 0) {
+        return *this;
+    }
+
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j < n; ++j) {
+            dane[i * n + j] = (i > j) ? 1 : 0;
+        }
+    }
+
+    return *this;
+}
+
+matrix& matrix::nad_przekatna(void)
+{
+    if (dane == nullptr || n <= 0) {
+        return *this;
+    }
+
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j < n; ++j) {
+            dane[i * n + j] = (i < j) ? 1 : 0;
+        }
+    }
+
+    return *this;
+}
+
+matrix& matrix::szachownica(void)
+{
+    if (dane == nullptr || n <= 0) {
+        return *this;
+    }
+
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j < n; ++j) {
+            dane[i * n + j] = (i + j) % 2;
+        }
+    }
+
+    return *this;
+}
