@@ -130,14 +130,100 @@ matrix& matrix::losuj(void)
         return *this;
     }
 
-    static bool init = false;
-    if (!init) {
-        srand(static_cast<unsigned int>(time(nullptr)));
-        init = true;
-    }
-
     for (int i = 0; i < pojemnosc; ++i) {
         dane[i] = rand() % 10;
+    }
+
+    return *this;
+}
+
+matrix& matrix::losuj(int x)
+{
+    if (dane == nullptr || n <= 0 || x <= 0) {
+        return *this;
+    }
+
+    for (int i = 0; i < x; ++i) {
+        int pozycja = rand() % n*n;
+        dane[pozycja] = rand() % 10;
+    }
+
+    return *this;
+}
+
+matrix& matrix::diagonalna(int* t)
+{
+    if (dane == nullptr || n <= 0 || t == nullptr) {
+        return *this;
+    }
+
+    // Zerowanie calej macierzy
+    fill(dane.get(), dane.get() + pojemnosc, 0);
+
+    // Wpisanie danych na glowna przekatna
+    for (int i = 0; i < n; ++i) {
+        dane[i * n + i] = t[i];
+    }
+
+    return *this;
+}
+
+matrix& matrix::diagonalna_k(int k, int* t)
+{
+    if (dane == nullptr || n <= 0 || t == nullptr) {
+        return *this;
+    }
+
+    // Zerowanie calej macierzy
+    fill(dane.get(), dane.get() + pojemnosc, 0);
+
+    int dlugosc = n - abs(k);
+
+    if (dlugosc <= 0) {
+        return *this;
+    }
+
+    for (int i = 0; i < dlugosc; ++i) {
+        int wiersz, kolumna;
+
+        if (k >= 0) {
+            // Przekatna powyzej glownej
+            wiersz = i;
+            kolumna = i + k;
+        }
+        else {
+            // Przekatna ponizej glownej
+            wiersz = i - k;
+            kolumna = i;
+        }
+
+        dane[wiersz * n + kolumna] = t[i];
+    }
+
+    return *this;
+}
+
+matrix& matrix::kolumna(int x, int* t)
+{
+    if (dane == nullptr || n <= 0 || t == nullptr || x < 0 || x >= n) {
+        return *this;
+    }
+
+    for (int i = 0; i < n; ++i) {
+        dane[i * n + x] = t[i];
+    }
+
+    return *this;
+}
+
+matrix& matrix::wiersz(int y, int* t)
+{
+    if (dane == nullptr || n <= 0 || t == nullptr || y < 0 || y >= n) {
+        return *this;
+    }
+
+    for (int i = 0; i < n; ++i) {
+        dane[y * n + i] = t[i];
     }
 
     return *this;

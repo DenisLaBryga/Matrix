@@ -5,6 +5,9 @@
 using namespace std;
 
 int main() {
+
+    srand(static_cast<unsigned int>(time(nullptr)));
+
     matrix m1;                 // domyœlny
     m1.alokuj(5);              // alokacja 5x5
     m1.alokuj(2);              // zmniejszenie (pojemnoœæ powinna zostaæ 25)
