@@ -459,3 +459,88 @@ matrix& matrix::operator*=(int a)
 
     return *this;
 }
+
+matrix& matrix::operator()(double val)
+{
+    if (dane == nullptr || n <= 0) {
+        return *this;
+    }
+
+    int czesc_calkowita = static_cast<int>(val);
+
+    for (int i = 0; i < n * n; ++i) {
+        dane[i] += czesc_calkowita;
+    }
+
+    return *this;
+}
+
+ostream& operator<<(ostream& o, matrix& m)
+{
+    if (m.dane == nullptr || m.n <= 0) {
+        o << "Macierz pusta\n";
+        return o;
+    }
+
+    for (int i = 0; i < m.n; ++i) {
+        for (int j = 0; j < m.n; ++j) {
+            o << m.dane[i * m.n + j] << " ";
+        }
+        o << "\n";
+    }
+
+    return o;
+}
+
+bool matrix::operator==(const matrix& m)
+{
+    if (n != m.n) {
+        return false;
+    }
+
+    if (dane == nullptr && m.dane == nullptr) {
+        return true;
+    }
+
+    if (dane == nullptr || m.dane == nullptr) {
+        return false;
+    }
+
+    for (int i = 0; i < n * n; ++i) {
+        if (dane[i] != m.dane[i]) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+bool matrix::operator>(const matrix& m)
+{
+    if (n != m.n || dane == nullptr || m.dane == nullptr) {
+        return false;
+    }
+
+    for (int i = 0; i < n * n; ++i) {
+        if (dane[i] <= m.dane[i]) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+bool matrix::operator<(const matrix& m)
+{
+    if (n != m.n || dane == nullptr || m.dane == nullptr) {
+        return false;
+    }
+
+    for (int i = 0; i < n * n; ++i) {
+        if (dane[i] >= m.dane[i]) {
+            return false;
+        }
+    }
+
+    return true;
+}
