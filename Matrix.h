@@ -141,4 +141,24 @@ public:
      * @return Referencja do biezacego obiektu.
      */
     matrix& kolumna(int x, int* t);
+
+    /**
+     * @brief Przepisuje dane z tablicy do wskazanego wiersza.
+     * @param y Indeks wiersza (0..n-1).
+     * @param t Wskaznik na tablice o rozmiarze co najmniej n.
+     * @return Referencja do biezacego obiektu.
+     */
+    matrix& wiersz(int y, int* t);
+
+    /**
+     * @brief Wypelnia macierz jedynkami na glownej przekatnej oraz zerami poza nia.
+     * @return Referencja do biezacego obiektu.
+     */
+    matrix& przekatna(void);
+
+    /**
+     * @brief Wypelnia macierz jedynkami pod glowna przekatna oraz zerami na niej i nad nia.
+     * @return Referencja do biezacego obiektu.
+     */
+    matrix& pod_przekatna(void);
 };
