@@ -279,7 +279,7 @@ public:
      * @param m Macierz do wypisania.
      * @return Referencja do strumienia wyjsciowego.
      */
-    friend std::ostream& operator<<(ostream& o, matrix& m);
+    friend ostream& operator<<(ostream& o, matrix& m);
 
     /**
      * @brief Sprawdza, czy kazdy element biezacej macierzy jest rowny odpowiadajacemu elementowi macierzy m.

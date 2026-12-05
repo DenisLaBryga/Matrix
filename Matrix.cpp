@@ -394,3 +394,68 @@ matrix operator*(int a, matrix& m)
     wynik* a;
     return wynik;
 }
+
+matrix& matrix::operator++(int)
+{
+    if (dane == nullptr || n <= 0) {
+        return *this;
+    }
+
+    for (int i = 0; i < n * n; ++i) {
+        dane[i]++;
+    }
+
+    return *this;
+}
+
+matrix& matrix::operator--(int)
+{
+    if (dane == nullptr || n <= 0) {
+        return *this;
+    }
+
+    for (int i = 0; i < n * n; ++i) {
+        dane[i]--;
+    }
+
+    return *this;
+}
+
+matrix& matrix::operator+=(int a)
+{
+    if (dane == nullptr || n <= 0) {
+        return *this;
+    }
+
+    for (int i = 0; i < n * n; ++i) {
+        dane[i] += a;
+    }
+
+    return *this;
+}
+
+matrix& matrix::operator-=(int a)
+{
+    if (dane == nullptr || n <= 0) {
+        return *this;
+    }
+
+    for (int i = 0; i < n * n; ++i) {
+        dane[i] -= a;
+    }
+
+    return *this;
+}
+
+matrix& matrix::operator*=(int a)
+{
+    if (dane == nullptr || n <= 0) {
+        return *this;
+    }
+
+    for (int i = 0; i < n * n; ++i) {
+        dane[i] *= a;
+    }
+
+    return *this;
+}
