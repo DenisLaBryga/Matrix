@@ -92,3 +92,53 @@ matrix& matrix::operator=(matrix&& m) noexcept {
     }
     return *this;
 }
+
+matrix& matrix::wstaw(int x, int y, int wartosc)
+{
+    if (x >= 0 && x < n && y >= 0 && y < n && dane != nullptr) {
+        dane[x * n + y] = wartosc;
+    }
+    return *this;
+}
+
+int matrix::pokaz(int x, int y)
+{
+    if (x >= 0 && x < n && y >= 0 && y < n && dane != nullptr) {
+        return dane[x * n + y];
+    }
+    return 0;
+}
+
+matrix& matrix::dowroc(void)
+{
+    if (dane == nullptr || n <= 0) {
+        return *this;
+    }
+
+    for (int i = 0; i < n; ++i) {
+        for (int j = i + 1; j < n; ++j) {
+            swap(dane[i * n + j], dane[j * n + i]);
+        }
+    }
+
+    return *this;
+}
+
+matrix& matrix::losuj(void)
+{
+    if (dane == nullptr || n <= 0) {
+        return *this;
+    }
+
+    static bool init = false;
+    if (!init) {
+        srand(static_cast<unsigned int>(time(nullptr)));
+        init = true;
+    }
+
+    for (int i = 0; i < pojemnosc; ++i) {
+        dane[i] = rand() % 10;
+    }
+
+    return *this;
+}
