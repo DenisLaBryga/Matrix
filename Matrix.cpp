@@ -347,3 +347,50 @@ matrix operator-(int a, matrix& m)
 
     return wynik;
 }
+
+matrix& matrix::operator*(matrix& m)
+{
+    if (dane == nullptr || m.dane == nullptr || n != m.n) {
+        cerr << "Blad: niezgodne wymiary macierzy\n";
+        return *this;
+    }
+
+    // Tworzymy tymczasowa macierz na wynik
+    matrix wynik(n);
+
+    // Mnozenie macierzy: C[i][j] = suma(A[i][k] * B[k][j])
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j < n; ++j) {
+            int suma = 0;
+            for (int k = 0; k < n; ++k) {
+                suma += dane[i * n + k] * m.dane[k * n + j];
+            }
+            wynik.dane[i * n + j] = suma;
+        }
+    }
+
+    // Kopiujemy wynik do biezacej macierzy
+    copy_n(wynik.dane.get(), n * n, dane.get());
+
+    return *this;
+}
+
+matrix& matrix::operator*(int a)
+{
+    if (dane == nullptr || n <= 0) {
+        return *this;
+    }
+
+    for (int i = 0; i < n * n; ++i) {
+        dane[i] *= a;
+    }
+
+    return *this;
+}
+
+matrix operator*(int a, matrix& m)
+{
+    matrix wynik(m);
+    wynik* a;
+    return wynik;
+}
