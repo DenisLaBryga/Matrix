@@ -1,5 +1,21 @@
+/**
+ * @file main.cpp
+ * @brief Program testujacy wszystkie metody klasy matrix.
+ *
+ * Plik zawiera zestaw testow weryfikujacych poprawnosc dzialania
+ * konstruktorow, operatorow oraz metod klasy matrix, w tym:
+ * - testy konstruktorow i operatorow przypisania,
+ * - testy alokacji i realokacji pamieci,
+ * - testy metod dostepu i modyfikacji elementow,
+ * - testy operatorow arytmetycznych i porownan,
+ * - test blokady mnozenia macierzy o niezgodnych wymiarach,
+ * - test wczytywania duzej macierzy (30x30) z pliku tekstowego.
+ *
+ */
+
 #include "Matrix.h"
 #include <iostream>
+#include <fstream>
 #include <utility>
 #include <cstdlib>
 #include <ctime>
@@ -55,6 +71,9 @@ int main() {
 
     m8.alokuj(2);
     cout << "9. Zmniejszenie do 2x2 (pojemnosc pozostaje):\n" << m8 << "\n";
+
+    m8.alokuj(6);
+    cout << "9b. Powiekszenie do 6x6 (realokacja - bufor 4x4=16 < 6x6=36):\n" << m8 << "\n";
 
     // ========== METODY WSTAW I POKAZ ==========
     cout << "--- Metody wstaw i pokaz ---\n";
@@ -160,6 +179,17 @@ int main() {
     mD* mB;
     cout << "28. A * B (mnozenie macierzy):\n" << mD << "\n";
 
+    // ========== TEST BLOKADY MNOZENIA (NIEZGODNE WYMIARY) ==========
+    cout << "--- Test blokady mnozenia (3x3 * 4x4) ---\n";
+
+    matrix mBlokada3(3, tabA);
+    matrix mBlokada4(4);
+    mBlokada4.losuj();
+
+    cout << "28b. Proba mnozenia macierzy 3x3 przez 4x4:\n";
+    mBlokada3* mBlokada4;
+    cout << "Macierz 3x3 po zablokowanym mnozeniu (bez zmian):\n" << mBlokada3 << "\n";
+
     // ========== OPERATORY ARYTMETYCZNE MACIERZ + LICZBA ==========
     cout << "--- Operatory arytmetyczne (macierz + liczba) ---\n";
 
@@ -248,6 +278,59 @@ int main() {
     matrix mU(3);
     mU.losuj().dowroc().wstaw(0, 0, 99);
     cout << "47. losuj().dowroc().wstaw(0,0,99):\n" << mU << "\n";
+
+    // ========== WCZYTYWANIE MACIERZY 30x30 Z PLIKU ==========
+    cout << "--- Wczytywanie macierzy 30x30 z pliku ---\n";
+
+    const int WYMIAR_PLIKU = 30;
+    ifstream plik("macierz.txt");
+
+    if (!plik.is_open()) {
+        cerr << "48. Blad: nie mozna otworzyc pliku macierz.txt\n";
+        cerr << "    Utworz plik macierz.txt z " << WYMIAR_PLIKU * WYMIAR_PLIKU
+            << " liczbami calkowitymi (" << WYMIAR_PLIKU << " wierszy po "
+            << WYMIAR_PLIKU << " liczb).\n\n";
+    }
+    else {
+        int* daneZPliku = new int[WYMIAR_PLIKU * WYMIAR_PLIKU];
+        bool wczytanoOK = true;
+
+        for (int i = 0; i < WYMIAR_PLIKU * WYMIAR_PLIKU; ++i) {
+            if (!(plik >> daneZPliku[i])) {
+                cerr << "48. Blad: plik zawiera za malo danych (oczekiwano "
+                    << WYMIAR_PLIKU * WYMIAR_PLIKU << " liczb).\n\n";
+                wczytanoOK = false;
+                break;
+            }
+        }
+        plik.close();
+
+        if (wczytanoOK) {
+            matrix mDuza(WYMIAR_PLIKU, daneZPliku);
+            cout << "48. Wczytano macierz 30x30 z pliku. Fragment przed transpozycja:\n";
+            cout << "    mDuza.pokaz(0,0) = " << mDuza.pokaz(0, 0) << "\n";
+            cout << "    mDuza.pokaz(0,1) = " << mDuza.pokaz(0, 1) << ", mDuza.pokaz(1,0) = " << mDuza.pokaz(1, 0) << "\n";
+            cout << "    mDuza.pokaz(29,29) = " << mDuza.pokaz(29, 29) << "\n\n";
+
+            // Operacja 1: transpozycja
+            mDuza.dowroc();
+            cout << "49. Po transpozycji: pokaz(0,1) = " << mDuza.pokaz(0, 1)
+                << ", pokaz(1,0) = " << mDuza.pokaz(1, 0) << "\n\n";
+
+            // Operacja 2: mnozenie macierzy przez siebie
+            matrix mDuza2(WYMIAR_PLIKU, daneZPliku);
+            mDuza2* mDuza;
+            cout << "50. Po mnozeniu (macierz * transponowana): pokaz(0,0) = "
+                << mDuza2.pokaz(0, 0) << ", pokaz(29,29) = "
+                << mDuza2.pokaz(29, 29) << "\n\n";
+
+            // Operacja 3: mnozenie przez skalar
+            mDuza2 *= 2;
+            cout << "51. Po mDuza2 *= 2: pokaz(0,0) = " << mDuza2.pokaz(0, 0) << "\n\n";
+        }
+
+        delete[] daneZPliku;
+    }
 
     cout << "=== KONIEC TESTOW ===\n";
     cout << "Wszystkie testy zakonczone pomyslnie!\n";
