@@ -224,4 +224,38 @@ public:
      * @return Nowy obiekt macierzy bedacy wynikiem dzialania.
      */
     friend matrix operator*(int a, matrix& m);
+
+    /**
+     * @brief Odejmuje elementy macierzy od liczby calkowitej (int - A).
+     * @param a Odjemna calkowita.
+     * @param m Macierz.
+     * @return Nowy obiekt macierzy bedacy wynikiem dzialania.
+     */
+    friend matrix operator-(int a, matrix& m);
+
+    /**
+     * @brief Postfiksowy operator inkrementacji zwiekszajacy kazdy element o 1 (A++).
+     * @return Referencja do biezacego obiektu.
+     */
+    matrix& operator++(int);
+
+    /**
+     * @brief Postfiksowy operator dekrementacji zmniejszajacy kazdy element o 1 (A--).
+     * @return Referencja do biezacego obiektu.
+     */
+    matrix& operator--(int);
+
+    /**
+     * @brief Zwieksza kazdy element macierzy o wartosc a.
+     * @param a Wartosc dodawana.
+     * @return Referencja do biezacego obiektu.
+     */
+    matrix& operator+=(int a);
+
+    /**
+     * @brief Zmniejsza kazdy element macierzy o wartosc a.
+     * @param a Wartosc odejmowana.
+     * @return Referencja do biezacego obiektu.
+     */
+    matrix& operator-=(int a);
 };
