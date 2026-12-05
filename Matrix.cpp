@@ -295,7 +295,7 @@ matrix& matrix::operator+(matrix& m)
         return *this;
     }
 
-    for (int i = 0; i < pojemnosc; ++i) {
+    for (int i = 0; i < n*n; ++i) {
         dane[i] += m.dane[i];
     }
 
@@ -308,7 +308,7 @@ matrix& matrix::operator+(int a)
         return *this;
     }
 
-    for (int i = 0; i < pojemnosc; ++i) {
+    for (int i = 0; i < n*n; ++i) {
         dane[i] += a;
     }
 
@@ -319,5 +319,31 @@ matrix operator+(int a, matrix& m)
 {
     matrix wynik(m);
     wynik + a;
+    return wynik;
+}
+
+matrix& matrix::operator-(int a)
+{
+    if (dane == nullptr || n <= 0) {
+        return *this;
+    }
+
+    for (int i = 0; i < n*n; ++i) {
+        dane[i] -= a;
+    }
+
+    return *this;
+}
+
+matrix operator-(int a, matrix& m)
+{
+    matrix wynik(m.n);
+
+    if (m.dane != nullptr && m.n > 0) {
+        for (int i = 0; i < m.n * m.n; ++i) {
+            wynik.dane[i] = a - m.dane[i];
+        }
+    }
+
     return wynik;
 }
