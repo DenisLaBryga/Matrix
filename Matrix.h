@@ -161,4 +161,23 @@ public:
      * @return Referencja do biezacego obiektu.
      */
     matrix& pod_przekatna(void);
+
+    /**
+     * @brief Wypelnia macierz jedynkami nad glowna przekatna oraz zerami na niej i pod nia.
+     * @return Referencja do biezacego obiektu.
+     */
+    matrix& nad_przekatna(void);
+
+    /**
+     * @brief Wypelnia macierz wzorem szachownicy (0 i 1, zaczynajac od 0 w lewym gornym rogu).
+     * @return Referencja do biezacego obiektu.
+     */
+    matrix& szachownica(void);
+
+    /**
+     * @brief Dodaje macierz m do biezacej macierzy (A + B).
+     * @param m Druga macierz o takim samym rozmiarze.
+     * @return Referencja do zmodyfikowanej biezacej macierzy.
+     */
+    matrix& operator+(matrix& m);
 };
