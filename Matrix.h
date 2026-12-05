@@ -287,4 +287,18 @@ public:
      * @return true jesli wymiary i wszystkie elementy sa rowne, w przeciwnym razie false.
      */
     bool operator==(const matrix& m);
+
+    /**
+     * @brief Sprawdza, czy kazdy element biezacej macierzy jest ostro wiekszy od elementu macierzy m.
+     * @param m Macierz porownywana.
+     * @return true jesli wszystkie elementy spelniaja nierownosc A(i,j) > B(i,j), w przeciwnym razie false.
+     */
+    bool operator>(const matrix& m);
+
+    /**
+     * @brief Sprawdza, czy kazdy element biezacej macierzy jest ostro mniejszy od elementu macierzy m.
+     * @param m Macierz porownywana.
+     * @return true jesli wszystkie elementy spelniaja nierownosc A(i,j) < B(i,j), w przeciwnym razie false.
+     */
+    bool operator<(const matrix& m);
 };
