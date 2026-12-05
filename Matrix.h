@@ -258,4 +258,33 @@ public:
      * @return Referencja do biezacego obiektu.
      */
     matrix& operator-=(int a);
+
+    /**
+     * @brief Mnozy kazdy element macierzy przez wartosc a.
+     * @param a Mnoznik.
+     * @return Referencja do biezacego obiektu.
+     */
+    matrix& operator*=(int a);
+
+    /**
+     * @brief Zwieksza kazdy element macierzy o czesc calkowita podanej liczby zmiennoprzecinkowej.
+     * @param val Liczba typu double.
+     * @return Referencja do biezacego obiektu.
+     */
+    matrix& operator()(double val);
+
+    /**
+     * @brief Wypisuje zawartosc macierzy do strumienia wyjsciowego.
+     * @param o Strumien wyjsciowy.
+     * @param m Macierz do wypisania.
+     * @return Referencja do strumienia wyjsciowego.
+     */
+    friend std::ostream& operator<<(ostream& o, matrix& m);
+
+    /**
+     * @brief Sprawdza, czy kazdy element biezacej macierzy jest rowny odpowiadajacemu elementowi macierzy m.
+     * @param m Macierz porownywana.
+     * @return true jesli wymiary i wszystkie elementy sa rowne, w przeciwnym razie false.
+     */
+    bool operator==(const matrix& m);
 };
