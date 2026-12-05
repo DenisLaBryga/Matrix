@@ -180,4 +180,48 @@ public:
      * @return Referencja do zmodyfikowanej biezacej macierzy.
      */
     matrix& operator+(matrix& m);
+
+    /**
+     * @brief Mnozy biezaca macierz przez macierz m (A * B).
+     * @param m Druga macierz o takim samym rozmiarze.
+     * @return Referencja do zmodyfikowanej biezacej macierzy.
+     */
+    matrix& operator*(matrix& m);
+
+    /**
+     * @brief Dodaje liczbe calkowita do kazdego elementu macierzy (A + int).
+     * @param a Wartosc dodawana.
+     * @return Referencja do biezacego obiektu.
+     */
+    matrix& operator+(int a);
+
+    /**
+     * @brief Mnozy kazdy element macierzy przez liczbe calkowita (A * int).
+     * @param a Mnoznik.
+     * @return Referencja do biezacego obiektu.
+     */
+    matrix& operator*(int a);
+
+    /**
+     * @brief Odejmuje liczbe calkowita od kazdego elementu macierzy (A - int).
+     * @param a Odjemnik.
+     * @return Referencja do biezacego obiektu.
+     */
+    matrix& operator-(int a);
+
+    /**
+     * @brief Dodaje liczbe calkowita do macierzy z lewej strony (int + A).
+     * @param a Skladnik calkowity.
+     * @param m Macierz.
+     * @return Nowy obiekt macierzy bedacy wynikiem dzialania.
+     */
+    friend matrix operator+(int a, matrix& m);
+
+    /**
+     * @brief Mnozy liczbe calkowita przez macierz z lewej strony (int * A).
+     * @param a Mnoznik calkowity.
+     * @param m Macierz.
+     * @return Nowy obiekt macierzy bedacy wynikiem dzialania.
+     */
+    friend matrix operator*(int a, matrix& m);
 };
