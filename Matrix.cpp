@@ -288,3 +288,36 @@ matrix& matrix::szachownica(void)
 
     return *this;
 }
+
+matrix& matrix::operator+(matrix& m)
+{
+    if (dane == nullptr || m.dane == nullptr || n != m.n) {
+        return *this;
+    }
+
+    for (int i = 0; i < pojemnosc; ++i) {
+        dane[i] += m.dane[i];
+    }
+
+    return *this;
+}
+
+matrix& matrix::operator+(int a)
+{
+    if (dane == nullptr || n <= 0) {
+        return *this;
+    }
+
+    for (int i = 0; i < pojemnosc; ++i) {
+        dane[i] += a;
+    }
+
+    return *this;
+}
+
+matrix operator+(int a, matrix& m)
+{
+    matrix wynik(m);
+    wynik + a;
+    return wynik;
+}
